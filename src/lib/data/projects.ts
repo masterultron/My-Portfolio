@@ -4,7 +4,7 @@ export interface Project {
   description: string;
   longDescription: string;
   tech: string[];
-  category: 'web' | 'mobile' | 'tool' | 'fullstack';
+  category: 'ml' | 'web' | 'mobile' | 'tool' | 'fullstack';
   live?: string;
   github?: string;
   image: string;
@@ -12,6 +12,18 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'scan-bodypart',
+    title: 'Body Part Recognition in Medical Scans',
+    description: 'ResNet-18 classifier for X-ray, CT & MRI scans with confidence scoring, label-mismatch flags & human-in-the-loop review',
+    longDescription: 'Built in a team of two for the Middlesex and Shealth AI Hackathon (Dec 2026). A computer-vision web app that reads the scan image itself — not the file\'s text label — to identify the body part (X-ray) or body region (CT and MRI), shows prediction confidence, flags labels that disagree with the image, keeps a demo worklist, and requires human confirmation on every answer (routing unsure cases for decision). Uses one ImageNet-pretrained ResNet-18 fine-tuned per modality with Python, PyTorch, Streamlit, and Docker. Held-out test macro-F1: X-ray 0.979 (183 images), CT 0.994 (270 slices, 16 people; 13/16 whole scans exact), MRI 0.975 (341 axial slices, 36 scans; 27/36 exact). Research demo, not a medical device; CT/MRI labels were derived from organ masks and built with AI coding assistance.',
+    tech: ['Python', 'PyTorch', 'ResNet-18', 'Streamlit', 'Docker', 'Computer Vision'],
+    category: 'ml',
+    live: 'https://scan-bodypart.streamlit.app/',
+    github: 'https://github.com/masterultron/shealth-bodypart-demo',
+    image: '/projects/scan-bodypart.png',
+    featured: true,
+  },
   {
     id: 'solar-sizer',
     title: 'The Solar Sizer',
