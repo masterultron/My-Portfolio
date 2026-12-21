@@ -50,7 +50,7 @@
 
 
   const categoryLabels: Record<Project['category'], string> = {
-    ml: 'Machine Learning',
+    ml: 'AI/Machine Learning',
     web: 'Web',
     mobile: 'Mobile',
     tool: 'Tools',
@@ -63,7 +63,7 @@
 
     { id: 'featured', label: 'Featured' },
 
-    { id: 'ml', label: 'Machine Learning' },
+    { id: 'ml', label: 'AI/Machine Learning' },
 
     { id: 'web', label: 'Web' },
 
