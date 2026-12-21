@@ -10,10 +10,10 @@
 </script>
 
 <svelte:head>
-  <title>Abdurrahaman Jamiu — Software Engineer, AI &amp; Data Science</title>
-  <meta name="description" content="Software engineer building web products and AI-enabled tools, including The Solar Sizer. React, Next.js, TypeScript and Python." />
-  <meta property="og:title" content="Abdurrahaman Jamiu — Software Engineer, AI &amp; Data Science" />
-  <meta property="og:description" content="Portfolio of Abdurrahaman Jamiu, a software engineer working across full-stack web development, AI and data science." />
+  <title>Abdurrahaman Jamiu — Aspiring ML/AI &amp; Software Engineer | MSc Data Science &amp; AI</title>
+  <meta name="description" content="Aspiring ML/AI Engineer and Software Engineer (React, Next.js, TypeScript, Python). MSc Data Science & AI @ Middlesex University Dubai, Student Voice Leader, seeking ML & Applied AI internships in the UAE." />
+  <meta property="og:title" content="Abdurrahaman Jamiu — Aspiring ML/AI &amp; Software Engineer | MSc Data Science &amp; AI" />
+  <meta property="og:description" content="Portfolio of Abdurrahaman Jamiu — Aspiring ML/AI Engineer, MSc Data Science & AI @ MDX Dubai, and Software Engineer building web products and AI-enabled tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />

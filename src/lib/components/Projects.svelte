@@ -222,7 +222,7 @@
 
     <div
 
-      class="bg-white dark:bg-slate-900 rounded-[2.5rem] w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col"
+      class="bg-white dark:bg-slate-900 rounded-[2.5rem] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col"
 
       onclick={(e) => e.stopPropagation()}
 
@@ -232,7 +232,7 @@
 
     >
 
-      <div class="relative h-72 w-full">
+      <div class="relative h-64 md:h-72 w-full shrink-0">
 
         <img src="{base}{selectedProject.image}" alt={selectedProject.title} class="w-full h-full object-cover" />
 
@@ -258,11 +258,19 @@
 
 
 
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-8 text-lg max-w-xl">
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6 text-lg max-w-xl">
 
           {selectedProject.longDescription}
 
         </p>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-8 max-w-xl">
+          {#each selectedProject.tech as tech}
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-3 py-1 rounded-full">
+              {tech}
+            </span>
+          {/each}
+        </div>
 
 
 

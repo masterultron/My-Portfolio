@@ -33,6 +33,7 @@ export const skills: Skill[] = [
 
 export const techTags = [
   'React', 'Next.js', 'TypeScript', 'JavaScript',
-  'Tailwind CSS', 'Node.js', 'Laravel', 'WebSockets',
-  'PWA', 'Chrome Extensions', 'REST APIs', 'Git',
+  'Tailwind CSS', 'Node.js', 'Supabase', 'Stripe',
+  'Laravel', 'WebSockets', 'PWA', 'Chrome Extensions',
+  'REST APIs', 'Git',
 ];

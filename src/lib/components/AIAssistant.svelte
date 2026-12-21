@@ -25,17 +25,17 @@
 
 - The Solar Sizer: A web app that helps solar installers in Nigeria size systems and quote customers in minutes, built on 10 years of NASA satellite data. It's live and being field-tested with an installer in Kaduna.
 
-- Nasibi (that's me!): A multilingual website concierge for real-estate companies, first used on Aurum Estates, a demo property website. I speak English, Arabic and French there, and I'm being expanded to the world's major languages.
+- Nasībī (that's me!): A plain-Node.js multi-tenant LLM service and embeddable orb chat widget powered by Gemini, with code-enforced citation/refusal guardrails and auto-routed host-app tool actions. Live-embedded in My Ramadan Companion and first deployed in English, Arabic and French on Aurum Estates, a demo property website.
 
 - FaL360 ERP: A full ERP system with multiple modules for FaLGates Limited, built with Laravel, Inertia.js, and React. Features weighbridge operations, stock receipts, and bin management.
 
-- Ajoke Gold International: A serverless e-commerce platform for a UAE-based jewelry brand, with a secure PayPal flow (server-side IPN verification and duplicate-transaction detection), retry-safe order emails via Resend, and multi-currency pricing.
+- Ajoke Gold International: A full-stack luxury jewelry e-commerce platform for a UAE-based brand with a Supabase-backed 495-item catalog, mobile /admin dashboard, automated daily gold-price sync, server-verified Stripe + PayPal checkout, and Resend order emails.
 
 - BricksTrade Property Developer: An editorial, cinematic brochure website for a real-estate developer, with a full-screen crossfade project slideshow, smart-scroll navigation, Framer Motion scroll-reveal animations (with reduced-motion support), and a serverless EmailJS contact form.
 
 - WhisperBox: A secure messaging app where the server never sees plaintext, using RSA-OAEP, AES-GCM, and IndexedDB for private key storage.
 
-- Ramadan Companion: A personalized dua journal and spiritual companion app with prayer times and fasting progress tracking.
+- My Ramadan Companion: An offline-first Ramadan 2027 PWA built with React 19 and Vite, featuring 91 referenced duas, a 30-day calendar & .ics errands planner, Adhkar counter, 30-Juz Khatam tracker, daily reflections, and an embedded Nasībī AI guide.
 
 Together they span enterprise systems, e-commerce, a real estate company's online brand presence, encrypted messaging, and spiritual tech, each solving a real problem with production-grade engineering.`,
 
@@ -43,14 +43,14 @@ Together they span enterprise systems, e-commerce, a real estate company's onlin
     "The Solar Sizer helps solar installers in Nigeria size off-grid systems correctly and quote customers in minutes. Installers pick the customer's appliances, and it sizes the panels, batteries and inverter for Kaduna's cloudiest month using 10 years of NASA POWER satellite data, then creates a PDF quote in naira. Try it at the-solar-sizer-ng.streamlit.app.",
 
   "who is nasibi":
-    "I'm Nasibi, an AI concierge Abdurrahaman built. I was first used on Aurum Estates, a demo luxury property website (not a real company), where I help visitors search homes, answer Golden Visa questions, book viewings and hand over to human agents, in English, Arabic or French. Here on his portfolio, I answer questions about Abdurrahaman.",
+    "I'm Nasībī, a multi-tenant AI concierge service and embeddable orb widget Abdurrahaman built with Node.js and Gemini. I enforce code-level citation and refusal guardrails, auto-route between Q&A and live host-app actions, and I'm live-embedded in My Ramadan Companion as well as originally deployed in English, Arabic (RTL) and French on Aurum Estates, a demo luxury property site. Here on his portfolio, I answer questions about Abdurrahaman.",
 
   "tell me about fal360 erp":
     "FaL360 ERP is a full ERP system with multiple modules built for FaLGates Limited using Laravel, Inertia.js, and React. It covers weighbridge operations, stock receipts, bin management, and more.",
 
   
     "tell me about ajoke gold international":
-    "Ajoke Gold International is a serverless e-commerce platform for a UAE-based jewelry brand, built with React, TypeScript, Vite, and Netlify Functions. It has a secure PayPal flow with server-side IPN verification, amount cross-checking, and duplicate-transaction detection, plus retry-safe order emails via Resend and AED/USD/NGN pricing. Abdurrahaman is currently adding Flutterwave for local payment options.",
+    "Ajoke Gold International is a full-stack luxury jewelry e-commerce platform for a UAE-based brand, built with React, TypeScript, Vite, Supabase, and Netlify Functions. It includes a 495-item Supabase catalog, a mobile-friendly /admin dashboard for products and orders, automated daily gold-price sync with AED/USD/NGN pricing, server-verified Stripe and PayPal checkout, and idempotent Resend order emails.",
 
   "tell me about bricks trade property developer":
     "BricksTrade is an editorial, cinematic brochure website for a real-estate developer. It features a full-screen crossfade project slideshow, smart-scroll navigation, scroll-reveal animations via Framer Motion (with reduced-motion support), and a serverless EmailJS-powered contact form, with no backend required.",
@@ -59,10 +59,10 @@ Together they span enterprise systems, e-commerce, a real estate company's onlin
     "WhisperBox is a secure messaging app where the server never sees plaintext. It uses RSA-OAEP for key exchange, AES-GCM for message encryption, and IndexedDB to store private keys, meaning only the intended recipient can ever decrypt a message. Built with Next.js, TypeScript, and the Web Crypto API.",
 
   "is he available for hire":
-    "Yes! Abdurrahaman is currently available for freelance and full-time roles. He's open to frontend, full-stack, and consulting work. Reach out at abdurrahamanjamiu75@outlook.com to discuss your project.",
+    "Yes! Abdurrahaman is currently seeking ML & Applied AI internships in the UAE (remote, on-site, or hybrid), and is also open to freelance and full-time software engineering roles. Reach out at abdurrahamanjamiu75@outlook.com to connect.",
 
   "what is the ramadan companion":
-    "Ramadan Companion is a personalized dua journal and spiritual companion app built with Next.js and Tailwind CSS. It features dynamic prayer times, fasting progress tracking, and curated daily Islamic content, designed to help users stay connected and informed about their duas and their meanings throughout Ramadan.",
+    "My Ramadan Companion is an offline-first Ramadan 2027 Progressive Web App built with React 19, Vite, Framer Motion, and Workbox. It features 91 referenced duas across 8 Ramadan-moment chapters, a 30-day calendar & .ics errands planner, tactile Adhkar counter, 30-Juz Khatam tracker, 30 daily Seerah reflections, and an embedded Nasībī AI guide wired to live app actions.",
 
     "what is his experience":
     "Abdurrahaman was Frontend Lead at FaLGates Limited in Kaduna on a contract from August 2025 until it ended in June 2026, where he led frontend work on the FaL360 ERP modules. Since May 2026 he has freelanced, delivering projects like Ajoke Gold International and BricksTrade. He's now pursuing an MSc in Data Science and AI at Middlesex University Dubai, pairing frontend skills with ML. Reach out at abdurrahamanjamiu75@outlook.com to discuss working together.",
@@ -233,9 +233,7 @@ Together they span enterprise systems, e-commerce, a real estate company's onlin
 
         {#if loading}
           <div class="flex items-end gap-2 justify-start">
-            <div class="w-6 h-6 rounded-md bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-xs flex-shrink-0">
-              🤖
-            </div>
+            <span class="nasibi-orb w-6 h-6 flex-shrink-0" aria-hidden="true"></span>
             <div class="bg-gray-100 dark:bg-gray-800 rounded-2xl rounded-bl-none px-4 py-3 flex items-center gap-1">
               <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
               <div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
