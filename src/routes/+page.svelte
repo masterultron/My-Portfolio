@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AIAssistant from '$lib/components/AIAssistant.svelte';
+  import NasibiWidget, { type NasibiAction } from '$lib/components/NasibiWidget.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import Hero from '$lib/components/Hero.svelte';
   import Skills from '$lib/components/Skills.svelte';
@@ -7,13 +7,31 @@
   import Terminal from '$lib/components/Terminal.svelte';
   import Contact from '$lib/components/Contact.svelte';
   import Footer from '$lib/components/Footer.svelte';
+
+  let requestedProjectId = $state<string | null>(null);
+
+  function handleNasibiAction(action: NasibiAction) {
+    if (action.tool === 'navigate_section' && action.args?.section) {
+      document.querySelector(`#${action.args.section}`)?.scrollIntoView({ behavior: 'smooth' });
+    } else if (action.tool === 'open_project' && action.args?.project_id) {
+      document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
+      requestedProjectId = action.args.project_id;
+    } else if (action.tool === 'download_cv') {
+      const link = document.createElement('a');
+      link.href = '/resume.pdf';
+      link.download = 'Abdurrahaman_Jamiu_CV.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+  }
 </script>
 
 <svelte:head>
-  <title>Abdurrahaman Jamiu — Software Engineer, AI &amp; Data Science</title>
-  <meta name="description" content="Software engineer building web products and AI-enabled tools, including The Solar Sizer. React, Next.js, TypeScript and Python." />
-  <meta property="og:title" content="Abdurrahaman Jamiu — Software Engineer, AI &amp; Data Science" />
-  <meta property="og:description" content="Portfolio of Abdurrahaman Jamiu, a software engineer working across full-stack web development, AI and data science." />
+  <title>Abdurrahaman Jamiu — Aspiring ML/AI &amp; Software Engineer | MSc Data Science &amp; AI</title>
+  <meta name="description" content="Aspiring ML/AI Engineer and Software Engineer (React, Next.js, TypeScript, Python). MSc Data Science & AI @ Middlesex University Dubai, Student Voice Leader, seeking ML & Applied AI internships in the UAE." />
+  <meta property="og:title" content="Abdurrahaman Jamiu — Aspiring ML/AI &amp; Software Engineer | MSc Data Science &amp; AI" />
+  <meta property="og:description" content="Portfolio of Abdurrahaman Jamiu — Aspiring ML/AI Engineer, MSc Data Science & AI @ MDX Dubai, and Software Engineer building web products and AI-enabled tools." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -29,11 +47,14 @@
   <main id="main-content">
     <Hero />
     <Skills />
-    <Projects />
+    <Projects
+      {requestedProjectId}
+      onProjectRequestHandled={() => (requestedProjectId = null)}
+    />
     <Terminal />
     <Contact />
   </main>
 
   <Footer />
-  <AIAssistant />
+  <NasibiWidget onAction={handleNasibiAction} />
 </div>

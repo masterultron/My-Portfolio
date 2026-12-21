@@ -8,6 +8,7 @@
   import Award from '~icons/lucide/award';
 
   const achievements = [
+    'Student Voice Leader, Middlesex University Dubai',
     'Shortlisted, IRENA Youth Forum 2027, Abu Dhabi',
     'Selected participant, Porsche Student Innovation Challenge 2026, Dubai',
     'Participant, KHDA x Lovable Higher Education Hackathon, Dubai Future Week 2026',
@@ -22,11 +23,12 @@
   let mouseY = $state(-1000);
 
   const roles = [
-  'Software Engineer',
-  'AI & Data Science',
-  'Full-Stack Developer',
-  'Founder, The Solar Sizer',
-];
+    'Aspiring ML/AI Engineer',
+    'MSc Data Science & AI @ MDX Dubai',
+    'Software Engineer (React, Next.js, TS)',
+    'Student Voice Leader',
+    'Founder, The Solar Sizer',
+  ];
 
   let roleIndex = 0;
   let charIndex = 0;
@@ -181,7 +183,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
             </span>
-            <span class="text-sm text-slate-300 font-medium">Open to opportunities</span>
+            <span class="text-sm text-slate-300 font-medium">Seeking ML &amp; Applied AI internships in UAE</span>
           </div>
 
           <!-- Main heading -->
@@ -313,7 +315,7 @@
               <div class="text-xs text-slate-400">Client work</div>
               <div class="text-base font-bold text-white mt-0.5">Ajoke Gold</div>
               <div class="text-xs text-slate-400 mt-1 leading-snug">
-                Serverless jewelry store with server-verified PayPal payments.
+                Supabase-backed luxury jewelry store with /admin dashboard, live gold-price sync &amp; Stripe + PayPal checkout.
               </div>
             </div>
           </div>

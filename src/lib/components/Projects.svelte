@@ -8,11 +8,44 @@
 
   import { fade, fly } from 'svelte/transition';
 
-
+  let {
+    requestedProjectId = null,
+    onProjectRequestHandled,
+  }: {
+    requestedProjectId?: string | null;
+    onProjectRequestHandled?: () => void;
+  } = $props();
 
   let activeFilter = $state('all');
 
   let selectedProject = $state<Project | null>(null);
+
+  $effect(() => {
+    if (!requestedProjectId) return;
+    const match = projects.find((p) => p.id === requestedProjectId);
+    if (match) {
+      activeFilter = 'all';
+      selectedProject = match;
+    }
+    onProjectRequestHandled?.();
+  });
+
+  $effect(() => {
+    if (typeof document === 'undefined') return;
+    const hidden = Boolean(selectedProject);
+    document
+      .querySelectorAll<HTMLIFrameElement>('iframe[title="Nasībī chat"]')
+      .forEach((frame) => {
+        frame.style.visibility = hidden ? 'hidden' : '';
+      });
+    return () => {
+      document
+        .querySelectorAll<HTMLIFrameElement>('iframe[title="Nasībī chat"]')
+        .forEach((frame) => {
+          frame.style.visibility = '';
+        });
+    };
+  });
 
 
 
@@ -200,7 +233,7 @@
 
   <div
 
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm"
+    class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm"
 
     onclick={() => selectedProject = null}
 
@@ -222,7 +255,7 @@
 
     <div
 
-      class="bg-white dark:bg-slate-900 rounded-[2.5rem] w-full max-w-3xl overflow-hidden shadow-2xl flex flex-col"
+      class="bg-white dark:bg-slate-900 rounded-[2.5rem] w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col"
 
       onclick={(e) => e.stopPropagation()}
 
@@ -232,7 +265,7 @@
 
     >
 
-      <div class="relative h-72 w-full">
+      <div class="relative h-64 md:h-72 w-full shrink-0">
 
         <img src="{base}{selectedProject.image}" alt={selectedProject.title} class="w-full h-full object-cover" />
 
@@ -258,11 +291,19 @@
 
 
 
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-8 text-lg max-w-xl">
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6 text-lg max-w-xl">
 
           {selectedProject.longDescription}
 
         </p>
+
+        <div class="flex flex-wrap justify-center gap-2 mb-8 max-w-xl">
+          {#each selectedProject.tech as tech}
+            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-100 dark:border-indigo-900 px-3 py-1 rounded-full">
+              {tech}
+            </span>
+          {/each}
+        </div>
 
 
 
