@@ -8,11 +8,27 @@
 
   import { fade, fly } from 'svelte/transition';
 
-
+  let {
+    requestedProjectId = null,
+    onProjectRequestHandled,
+  }: {
+    requestedProjectId?: string | null;
+    onProjectRequestHandled?: () => void;
+  } = $props();
 
   let activeFilter = $state('all');
 
   let selectedProject = $state<Project | null>(null);
+
+  $effect(() => {
+    if (!requestedProjectId) return;
+    const match = projects.find((p) => p.id === requestedProjectId);
+    if (match) {
+      activeFilter = 'all';
+      selectedProject = match;
+    }
+    onProjectRequestHandled?.();
+  });
 
 
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AIAssistant from '$lib/components/AIAssistant.svelte';
+  import NasibiWidget, { type NasibiAction } from '$lib/components/NasibiWidget.svelte';
   import Navbar from '$lib/components/Navbar.svelte';
   import Hero from '$lib/components/Hero.svelte';
   import Skills from '$lib/components/Skills.svelte';
@@ -7,6 +7,24 @@
   import Terminal from '$lib/components/Terminal.svelte';
   import Contact from '$lib/components/Contact.svelte';
   import Footer from '$lib/components/Footer.svelte';
+
+  let requestedProjectId = $state<string | null>(null);
+
+  function handleNasibiAction(action: NasibiAction) {
+    if (action.tool === 'navigate_section' && action.args?.section) {
+      document.querySelector(`#${action.args.section}`)?.scrollIntoView({ behavior: 'smooth' });
+    } else if (action.tool === 'open_project' && action.args?.project_id) {
+      document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' });
+      requestedProjectId = action.args.project_id;
+    } else if (action.tool === 'download_cv') {
+      const link = document.createElement('a');
+      link.href = '/resume.pdf';
+      link.download = 'Abdurrahaman_Jamiu_CV.pdf';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+  }
 </script>
 
 <svelte:head>
@@ -29,11 +47,14 @@
   <main id="main-content">
     <Hero />
     <Skills />
-    <Projects />
+    <Projects
+      {requestedProjectId}
+      onProjectRequestHandled={() => (requestedProjectId = null)}
+    />
     <Terminal />
     <Contact />
   </main>
 
   <Footer />
-  <AIAssistant />
+  <NasibiWidget onAction={handleNasibiAction} />
 </div>

@@ -97,17 +97,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'ejidezee-gold',
-    title: 'Ejidezee Gold International',
-    description: 'Serverless luxury jewelry e-commerce with verified PayPal payments',
-    longDescription: 'A full-stack, serverless e-commerce platform for a UAE-based jewelry brand. Features server-side PayPal IPN verification with real-time amount cross-checking and duplicate-transaction detection, retry-safe order notifications via Resend, and a self-service Decap CMS letting a non-technical store owner manage a 200+ item catalog with image uploads — all with zero traditional backend or database.',
-    tech: ['React', 'TypeScript', 'Vite', 'Netlify Functions', 'Netlify Blobs', 'PayPal API', 'Decap CMS', 'Resend'],
-    category: 'fullstack',
-    live: 'https://www.ejidezeegoldinternational.com.ng',
-    image: '/projects/ejidezee.png',
-    featured: true,
-  },
-  {
     id: 'ramadan-companion',
     title: 'My Ramadan Companion',
     description: 'Offline-first Ramadan 2027 PWA with 91 referenced duas, calendar planner, adhkar counter & Nasībī AI guide',
