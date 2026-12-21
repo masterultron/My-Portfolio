@@ -30,6 +30,23 @@
     onProjectRequestHandled?.();
   });
 
+  $effect(() => {
+    if (typeof document === 'undefined') return;
+    const hidden = Boolean(selectedProject);
+    document
+      .querySelectorAll<HTMLIFrameElement>('iframe[title="Nasībī chat"]')
+      .forEach((frame) => {
+        frame.style.visibility = hidden ? 'hidden' : '';
+      });
+    return () => {
+      document
+        .querySelectorAll<HTMLIFrameElement>('iframe[title="Nasībī chat"]')
+        .forEach((frame) => {
+          frame.style.visibility = '';
+        });
+    };
+  });
+
 
 
   const filters = [
@@ -216,7 +233,7 @@
 
   <div
 
-    class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm"
+    class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-950/90 backdrop-blur-sm"
 
     onclick={() => selectedProject = null}
 
