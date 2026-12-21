@@ -49,11 +49,21 @@
 
 
 
+  const categoryLabels: Record<Project['category'], string> = {
+    ml: 'Machine Learning',
+    web: 'Web',
+    mobile: 'Mobile',
+    tool: 'Tools',
+    fullstack: 'Full Stack',
+  };
+
   const filters = [
 
     { id: 'all', label: 'All Work' },
 
     { id: 'featured', label: 'Featured' },
+
+    { id: 'ml', label: 'Machine Learning' },
 
     { id: 'web', label: 'Web' },
 
@@ -183,7 +193,7 @@
 
             <span class="text-[10px] font-black uppercase tracking-widest text-indigo-500 mb-2 block">
 
-              {project.category}
+              {categoryLabels[project.category]}
 
             </span>
 
@@ -285,7 +295,7 @@
 
       <div class="p-10 text-center flex flex-col items-center">
 
-        <span class="text-xs text-indigo-500 font-black uppercase tracking-widest mb-2">{selectedProject.category}</span>
+        <span class="text-xs text-indigo-500 font-black uppercase tracking-widest mb-2">{categoryLabels[selectedProject.category]}</span>
 
         <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-6">{selectedProject.title}</h2>
 
